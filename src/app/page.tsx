@@ -1,20 +1,18 @@
 import Image from 'next/image'
 
-import PedaneaImage from './pedanea.jpeg'
-import PuenteImage from './puente.jpeg'
-import FirmaImage from './firma.png'
+import PedaneaImage from './pedanea.webp'
+import CabeceraImage from './cabecera.webp'
+import FirmaImage from './firma.webp'
+import CartelImage from './cartel.webp'
 
 export default function Home() {
 	return (
 		<>
-			<header className="relative">
-				<h1 className="absolute inset-0 z-10 flex items-center justify-center py-4 font-['PhosphateInline'] text-8xl">
-					SAN PANTI
-				</h1>
+			<header>
 				<Image
-					src={PuenteImage}
-					alt="Puente"
-					className="h-[40vh] w-full object-cover blur-xs"
+					src={CabeceraImage}
+					alt="Cabecera"
+					className="w-full object-cover"
 					priority
 				/>
 			</header>
@@ -71,6 +69,17 @@ export default function Home() {
 					src={FirmaImage}
 					alt="Firma de la alcaldesa"
 					className="max-w-[200px] object-contain"
+					priority
+				/>
+			</section>
+			<section className="m-auto mb-10 flex max-w-4xl flex-col items-center gap-2 px-2 text-balance">
+				<p className="text-center text-5xl font-phosphate">
+					CARTEL
+				</p>
+				<Image
+					src={CartelImage}
+					alt="Cartel de las fiestas"
+					className="max-w-full object-contain"
 					priority
 				/>
 			</section>
