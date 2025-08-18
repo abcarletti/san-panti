@@ -9,7 +9,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
 	title: 'San Panti - Mejoreasamiguis',
-	description: 'La mejor app para mejorar a tus amigos',
+	description: 'Reviviendo las mejores fiestas del pueblo',
 }
 
 export default function RootLayout({
