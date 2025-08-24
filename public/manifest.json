@@ -1,0 +1,16 @@
+{
+	"name": "Fiestas de San Panti - Pontejos",
+	"short_name": "San Panti",
+	"description": "Programa completo de las Fiestas de San Panti en Pontejos",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#000000",
+	"icons": [
+		{
+			"src": "/favicon.ico",
+			"sizes": "any",
+			"type": "image/x-icon"
+		}
+	]
+}
