@@ -3,7 +3,7 @@ FROM node:22-slim AS deps
 WORKDIR /app
 
 # Instalar pnpm de manera global
-RUN npm install -g pnpm
+RUN npm install -g pnpm@10.34.9
 
 # Copiar solo los archivos necesarios para instalar dependencias
 COPY package.json pnpm-lock.yaml ./
@@ -16,7 +16,7 @@ FROM node:22-slim AS builder
 WORKDIR /app
 
 # Instalar pnpm 
-RUN npm install -g pnpm
+RUN npm install -g pnpm@10.34.9
 
 # Copiar dependencias del stage anterior
 COPY --from=deps /app/node_modules ./node_modules
@@ -25,7 +25,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # Construir la aplicación con optimización para producción
-ENV NEXT_TELEMETRY_DISABLED 1
+ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm run build
 
 # Stage 3: Imagen para producción
@@ -33,11 +33,11 @@ FROM node:22-slim AS runner
 WORKDIR /app
 
 # Variables de entorno para producción
-ENV NODE_ENV production
-ENV NEXT_TELEMETRY_DISABLED 1
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
 
 # Instalar solo las dependencias necesarias
-RUN npm install -g pnpm
+RUN npm install -g pnpm@10.34.9
 
 # Crear un usuario no-root para producción
 RUN addgroup --system --gid 1001 nodejs && \

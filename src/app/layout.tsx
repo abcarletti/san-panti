@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Geist_Mono } from 'next/font/google'
 import './globals.css'
 
@@ -8,6 +8,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
+	metadataBase: new URL('https://sanpanti.es'),
 	title: 'Fiestas de San Panti - Pontejos | Programa 2025',
 	description:
 		'Descubre el programa completo de las Fiestas de San Panti en Pontejos. Tradición, diversión y cultura en un evento único. ¡No te lo pierdas!',
@@ -63,11 +64,6 @@ export const metadata: Metadata = {
 		creator: '@abcarletti',
 		site: '@pontejos',
 	},
-	viewport: {
-		width: 'device-width',
-		initialScale: 1,
-		maximumScale: 1,
-	},
 	icons: {
 		icon: '/favicon.ico',
 		shortcut: '/favicon.ico',
@@ -77,6 +73,12 @@ export const metadata: Metadata = {
 	alternates: {
 		canonical: 'https://sanpanti.es',
 	},
+}
+
+export const viewport: Viewport = {
+	width: 'device-width',
+	initialScale: 1,
+	maximumScale: 1,
 }
 
 export default function RootLayout({
